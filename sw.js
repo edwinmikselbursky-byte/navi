@@ -1,6 +1,6 @@
 // Свои файлы и уже виденные кусочки карты открываем из памяти телефона
-const CACHE = 'nav-62', DATA = 'nav-data', TILES = 'nav-tiles';
-const FILES = ['lang.js?v=ccb564c2', 'maplibre-gl.js?v=d430a797', 'towers.js?v=f3dd4f95', 'places.js?v=79f3aac8', 'maplibre-gl.css?v=9ec5b480', 'manifest.webmanifest', 'icon-192.png'];
+const CACHE = 'nav-64', DATA = 'nav-data', TILES = 'nav-tiles';
+const FILES = ['lang.js?v=4777793e', 'maplibre-gl.js?v=d430a797', 'towers.js?v=f3dd4f95', 'places.js?v=79f3aac8', 'maplibre-gl.css?v=9ec5b480', 'manifest.webmanifest', 'icon-192.png'];
 // Неизменившиеся файлы берём из прошлой версии, скачиваем только новое
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);

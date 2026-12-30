@@ -406,6 +406,26 @@ const WORDS = new Map(`Навигатор|Навігатар|Навігатор|
 Маршрут|Маршрут|Маршрут|Trasa|Directions|Route|Itinéraire|Ruta|Percorso|Maršrutas|Yol tarifi
 Готово. Нажми на значок, и построю маршрут.|Гатова. Націсні на значок, і пабудую маршрут.|Готово. Натисни на значок, і побудую маршрут.|Gotowe. Dotknij ikony, a wyznaczę trasę.|Done. Tap the icon for directions.|Fertig. Tippe auf das Symbol für die Route.|C’est fait. Touche l’icône pour l’itinéraire.|Listo. Toca el icono para la ruta.|Fatto. Tocca l’icona per il percorso.|Atlikta. Paliesk piktogramą maršrutui.|Tamam. Yol tarifi için simgeye dokun.
 Интересное|Цікавае|Цікаве|Atrakcje|Sights|Sehenswert|À voir|Qué ver|Da vedere|Ką pamatyti|Gezilecek
+О городе: {0}|Пра горад: {0}|Про місто: {0}|O mieście: {0}|About {0}|Über {0}|À propos : {0}|Sobre {0}|Info su {0}|Apie {0}|{0} hakkında
+Читать дальше|Чытаць далей|Читати далі|Czytaj dalej|Read more|Weiterlesen|Lire la suite|Leer más|Leggi tutto|Skaityti toliau|Devamını oku
+Показать на карте|Паказаць на карце|Показати на карті|Pokaż na mapie|Show on map|Auf der Karte|Voir sur la carte|Ver en el mapa|Mostra sulla mappa|Rodyti žemėlapyje|Haritada göster
+Население|Насельніцтва|Населення|Ludność|Population|Einwohner|Population|Población|Popolazione|Gyventojai|Nüfus
+Площадь|Плошча|Площа|Powierzchnia|Area|Fläche|Superficie|Superficie|Superficie|Plotas|Yüzölçümü
+Плотность|Шчыльнасць|Густота|Gęstość|Density|Dichte|Densité|Densidad|Densità|Tankis|Yoğunluk
+человек на км²|чалавек на км²|осіб на км²|osób na km²|people per km²|Einwohner pro km²|hab. au km²|hab. por km²|abitanti per km²|gyventojų km²|kişi/km²
+человек на миль²|чалавек на міль²|осіб на миль²|osób na milę²|people per sq mi|Einwohner pro mi²|hab. au mi²|hab. por mi²|abitanti per mi²|gyventojų mi²|kişi/mil²
+Высота|Вышыня|Висота|Wysokość|Elevation|Höhe|Altitude|Altitud|Altitudine|Aukštis|Rakım
+Местное время|Мясцовы час|Місцевий час|Czas lokalny|Local time|Ortszeit|Heure locale|Hora local|Ora locale|Vietos laikas|Yerel saat
+сегодня {0}…{1}|сёння {0}…{1}|сьогодні {0}…{1}|dziś {0}…{1}|today {0}…{1}|heute {0}…{1}|aujourd’hui {0}…{1}|hoy {0}…{1}|oggi {0}…{1}|šiandien {0}…{1}|bugün {0}…{1}
+км²|км²|км²|km²|km²|km²|km²|km²|km²|km²|km²
+миль²|міль²|миль²|mil²|sq mi|mi²|mi²|mi²|mi²|mi²|mil²
+Источник|Крыніца|Джерело|Źródło|Source|Quelle|Source|Fuente|Fonte|Šaltinis|Kaynak
+Википедия|Вікіпедыя|Вікіпедія|Wikipedia|Wikipedia|Wikipedia|Wikipédia|Wikipedia|Wikipedia|Vikipedija|Vikipedi
+автор фото|аўтар фота|автор фото|autor zdjęcia|photo credit|Bildnachweis|crédit photo|autor de la foto|autore della foto|nuotraukos autorius|fotoğraf sahibi
+Описания этого места пока нет.|Апісання гэтага месца пакуль няма.|Опису цього місця поки немає.|Nie ma jeszcze opisu tego miejsca.|No description of this place yet.|Zu diesem Ort gibt es noch keine Beschreibung.|Pas encore de description de ce lieu.|Aún no hay descripción de este lugar.|Non c’è ancora una descrizione di questo luogo.|Šios vietos aprašymo dar nėra.|Bu yer için henüz açıklama yok.
+Описание не загрузилось. Проверь интернет.|Апісанне не загрузілася. Правер інтэрнэт.|Опис не завантажився. Перевір інтернет.|Opis się nie wczytał. Sprawdź internet.|The description did not load. Check your internet.|Die Beschreibung wurde nicht geladen. Prüfe das Internet.|La description n’a pas chargé. Vérifie ta connexion.|La descripción no se cargó. Revisa tu conexión.|La descrizione non si è caricata. Controlla la connessione.|Aprašymas neįkeltas. Patikrink internetą.|Açıklama yüklenmedi. İnternetini kontrol et.
+Торговые центры|Гандлёвыя цэнтры|Торгові центри|Centra handlowe|Shopping centres|Einkaufszentren|Centres commerciaux|Centros comerciales|Centri commerciali|Prekybos centrai|Alışveriş merkezleri
+Открытый код и связь|Адкрыты код і сувязь|Відкритий код і зв’язок|Otwarty kod i kontakt|Open source and contact|Quellcode und Kontakt|Code source et contact|Código abierto y contacto|Codice aperto e contatti|Atviras kodas ir kontaktai|Açık kaynak ve iletişim
 Польша|Польшча|Польща|Polska|Poland|Polen|Pologne|Polonia|Polonia|Lenkija|Polonya
 есть расписание|ёсць расклад|є розклад|jest rozkład|timetable available|mit Fahrplan|horaires disponibles|con horarios|con orari|yra tvarkaraštis|tarife var
 Такого города в списке нет.|Такога горада ў спісе няма.|Такого міста в списку немає.|Nie ma takiego miasta na liście.|No such city in the list.|Diese Stadt ist nicht in der Liste.|Cette ville n’est pas dans la liste.|Esa ciudad no está en la lista.|Questa città non è nell’elenco.|Tokio miesto sąraše nėra.|Listede böyle şehir yok.

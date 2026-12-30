@@ -352,6 +352,18 @@ try { const k = localStorage.getItem('nav-skin'); if (k === 'night' || k === 'bl
   /* Окна: города, магазины, настройки */
   #sheet { transition: transform .62s var(--ease), display .62s allow-discrete; } #sheet header button { border-radius: 50%; background: var(--fill); width: 38px !important; height: 38px !important; font-size: 22px !important; } #sheet header { padding: 14px 14px 8px 18px !important; } #sheet h2 { font-size: 24px !important; }
   #sheet :is(#sq, #addform input) { border-radius: 15px !important; border: 0 !important; background: var(--fill); } #settings button { border-radius: 16px !important; } #cats button { border-radius: 20px !important; } #skins i { border-radius: 12px !important; }
+  #town { flex: 1; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #8886 transparent; padding: 2px 18px calc(26px + env(safe-area-inset-bottom)); }
+  #town > * { animation: rise .42s var(--ease) backwards; }
+  #town .tsub { margin: 0 0 12px; font-size: 15px; opacity: .72; } #town .tsub::first-letter { text-transform: uppercase; }
+  #town .tpic { position: relative; height: 212px; margin-bottom: 14px; border-radius: 22px; overflow: hidden; background: var(--fill); }
+  #town .tpic img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; } #town .tpic img.on { opacity: 1; } #town .tpic.flat img { object-fit: contain; padding: 14px; box-sizing: border-box; }
+  #town .tgo { display: flex; gap: 10px; margin-bottom: 14px; } #town .tgo button { flex: 1; min-height: 50px; padding: 10px; border-radius: 17px; background: var(--fill); color: inherit; font-size: 16px; font-weight: 700; } #town .tgo button:first-child { background: #00857a; color: #fff; }
+  #town .tnum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; } #town .tnum div { padding: 12px 14px; border-radius: 18px; background: var(--fill); } #town .tnum dt { font-size: 13px; opacity: .7; } #town .tnum dd { margin: 3px 0 0; font-size: 19px; font-weight: 700; } #town .tnum dd small { display: block; font-size: 13px; font-weight: 500; opacity: .7; color: inherit !important; } #town .tnum svg { width: 26px; height: 26px; vertical-align: -6px; margin-right: 5px; }
+  #town .ttext { margin: 0; font-size: 16px; line-height: 1.5; white-space: pre-line; } #town .ttext.cut { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  #town .tmore { min-height: 44px; padding: 0; background: none; color: #077a71; font-size: 16px; font-weight: 700; } .night #town .tmore { color: #4fd0c4; }
+  #town h3 { margin: 18px 0 6px; font-size: 18px; } #town ul { list-style: none; margin: 0; padding: 0; border-radius: 18px; background: var(--fill); overflow: hidden; } #town li button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 12px 14px; background: none; color: inherit; font-size: 16px; text-align: left; } #town li + li { border-top: 1px solid #8883; } #town li span { flex: none; opacity: .65; font-size: 14px; }
+  #town .tsrc { margin: 18px 0 0; font-size: 13px; opacity: .75; } #town .tsrc a, #gitlink a { color: inherit; }
+  #slist li.own .tinfo { flex: none; width: 44px; height: 44px; padding: 0; background: none; color: #077a71; } .night #slist li.own .tinfo { color: #4fd0c4; } #slist .tinfo svg { width: 24px; height: 24px; vertical-align: middle; }
   #sheet[hidden] { transform: translateY(105%); } #info[hidden], #home[hidden] { transform: translateY(105%) !important; }
   @starting-style { #sheet:not([hidden]) { transform: translateY(105%); } #info:not([hidden]) { transform: translateY(105%); } }
   @media (max-width: 700px) {
@@ -481,6 +493,7 @@ try { const k = localStorage.getItem('nav-skin'); if (k === 'night' || k === 'bl
     <button class="ok">Сохранить место</button>
   </form>
   <ul id="slist"></ul>
+  <div id="town" hidden></div>
   <div id="settings" hidden>
     <h3>Язык</h3>
     <div id="langs"></div>
@@ -512,7 +525,7 @@ try { const k = localStorage.getItem('nav-skin'); if (k === 'night' || k === 'bl
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
 </button></div>
 
-<script src="lang.js?v=ccb564c2"></script>
+<script src="lang.js?v=4777793e"></script>
 <script src="maplibre-gl.js?v=d430a797"></script>
 <script src="towers.js?v=f3dd4f95"></script>
 <script src="places.js?v=79f3aac8"></script>
@@ -536,7 +549,7 @@ function addTown([names, x, y, pop, bus, main, land]) {
   if (known.has(k)) return;
   known.add(k);
   const d = pop > 250000 ? .13 : pop > 90000 ? .09 : pop > 20000 ? .06 : .04;
-  CITIES.push({ name: named(n, land), find: names.replaceAll('|', ' '), pop, bus: !!bus, main: !!main, land, none: T('Ничего не нашлось. Попробуй другое название.'), center: [x, y], box: [x - d * 1.6, y - d, x + d * 1.6, y + d], lang: { PL: 'pl,ru', UA: 'uk,ru', LT: 'lt,ru', CZ: 'cs,ru', LV: 'lv,ru', EE: 'et,ru', SK: 'sk,ru', SI: 'sl,ru', HR: 'hr,ru', BA: 'bs,ru', RS: 'sr,ru', ME: 'sr-Latn,ru', MK: 'mk,ru', BG: 'bg,ru', HU: 'hu,ru', RO: 'ro,ru', MD: 'ro,ru', XK: 'sq,ru', AZ: 'az,ru', AM: 'hy,ru', GE: 'ka,ru', TR: 'tr,ru', GR: 'el,ru', AL: 'sq,ru', CY: 'el,ru', FI: 'fi,ru', PT: 'pt,ru', IS: 'is,ru', IE: 'en,ru', SE: 'sv,ru', NO: 'no,ru', DK: 'da,ru', GB: 'en,ru', AT: 'de,ru', DE: 'de,ru', IT: 'it,ru', SM: 'it,ru', VA: 'it,ru', ES: 'es,ru', FR: 'fr,ru', MT: 'mt,ru', CH: 'de,fr,it,ru', AD: 'ca,es,ru', MC: 'fr,ru', LI: 'de,ru', LU: 'fr,de,ru', BE: 'nl,fr,ru', NL: 'nl,ru' }[land] || 'ru,be' });
+  CITIES.push({ name: named(n, land), names: n, find: names.replaceAll('|', ' '), pop, bus: !!bus, main: !!main, land, none: T('Ничего не нашлось. Попробуй другое название.'), center: [x, y], box: [x - d * 1.6, y - d, x + d * 1.6, y + d], lang: { PL: 'pl,ru', UA: 'uk,ru', LT: 'lt,ru', CZ: 'cs,ru', LV: 'lv,ru', EE: 'et,ru', SK: 'sk,ru', SI: 'sl,ru', HR: 'hr,ru', BA: 'bs,ru', RS: 'sr,ru', ME: 'sr-Latn,ru', MK: 'mk,ru', BG: 'bg,ru', HU: 'hu,ru', RO: 'ro,ru', MD: 'ro,ru', XK: 'sq,ru', AZ: 'az,ru', AM: 'hy,ru', GE: 'ka,ru', TR: 'tr,ru', GR: 'el,ru', AL: 'sq,ru', CY: 'el,ru', FI: 'fi,ru', PT: 'pt,ru', IS: 'is,ru', IE: 'en,ru', SE: 'sv,ru', NO: 'no,ru', DK: 'da,ru', GB: 'en,ru', AT: 'de,ru', DE: 'de,ru', IT: 'it,ru', SM: 'it,ru', VA: 'it,ru', ES: 'es,ru', FR: 'fr,ru', MT: 'mt,ru', CH: 'de,fr,it,ru', AD: 'ca,es,ru', MC: 'fr,ru', LI: 'de,ru', LU: 'fr,de,ru', BE: 'nl,fr,ru', NL: 'nl,ru' }[land] || 'ru,be' });
 }
 // Открываемся там, где ты был в прошлый раз
 let START = CITIES[0].center;
@@ -916,7 +929,7 @@ function goCity(c) {
 }
 function openCities() {
   clearInterval(boardTimer);
-  sheetFor = 'cities';
+  sheetFor = 'cities'; $('town').hidden = true;
   $('mname').textContent = T('Города');
   $('hours').hidden = $('cats').hidden = $('addform').hidden = $('settings').hidden = true;
   $('sq').hidden = $('sheet').hidden = false;
@@ -934,7 +947,10 @@ function drawCities() {
     li.className = 'own'; b.className = 'go'; b.textContent = c.name;
     if (c.bus) { const i = document.createElement('span'); i.textContent = T('есть расписание'); b.append(i); }
     b.onclick = () => goCity(c);
-    li.append(b);
+    const inf = document.createElement('button');
+    inf.className = 'tinfo'; inf.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.01"/></svg>'; inf.setAttribute('aria-label', T('О городе: {0}', c.name));
+    inf.onclick = () => openTown({ name: c.name, names: [c.name, ...(c.names || c.find.split(' '))].filter(Boolean), en: c.names && c.names[4], own: c.names && (c.names[11] || c.names[LANGS.findIndex(x => x[0] === LAND_WIKI[c.land])]), pos: { lng: c.center[0], lat: c.center[1] }, land: c.land, kind: c.pop > 40000 ? 'city' : 'town', pop: c.pop, bus: c });
+    li.append(b, inf);
     return li;
   };
   const head = text => { const li = document.createElement('li'); li.className = 'land'; li.textContent = text; return li; };
@@ -1857,6 +1873,8 @@ map.on('click', e => {
     goal.note = T(KINDS[f.properties.subclass] || KINDS[f.properties.class] || '');
     return update();
   }
+  const town = !picking && !fromPick && townAt(e.point);
+  if (town) return openTown(town);
   const m = mallNear(e.lngLat);
   if (m) return goMall(m);
   setGoal(e.lngLat, T('Точка на карте'));
@@ -2382,7 +2400,7 @@ function goOwn(o) {
   if (!me) map.easeTo({ center: [o.x, o.y], zoom: Math.max(map.getZoom(), 15.5) });
 }
 function openOwn(spot) {
-  sheetFor = 'own';
+  sheetFor = 'own'; $('town').hidden = true;
   clearInterval(boardTimer);
   adding = spot || null;
   $('mname').textContent = adding ? (adding.edit ? T('Изменить место') : T('Сохранить место')) : T('Мои места');
@@ -2443,9 +2461,149 @@ $('addform').onsubmit = e => {
   if (!ok) $('hours').textContent = T('Браузер не дал сохранить место: оно пропадёт, когда закроешь страницу.');
 };
 $('mine').onclick = () => openOwn();
+// --- Карточка города: нажал на название, и вот всё о нём ---
+const TOWN_LAYERS = ['label_city_capital', 'label_city', 'label_town', 'label_village', 'label_other'];
+function townAt(p) {
+  const f = map.queryRenderedFeatures([[p.x - 7, p.y - 7], [p.x + 7, p.y + 7]], { layers: TOWN_LAYERS.filter(x => map.getLayer(x)) })
+    .sort((a, b) => TOWN_LAYERS.indexOf(a.layer.id) - TOWN_LAYERS.indexOf(b.layer.id))[0];
+  if (!f || !f.properties.name) return null;
+  const q = f.properties, [lng, lat] = f.geometry.coordinates;
+  return { name: q['name:' + lang] || q.name, names: [q['name:' + lang], q.name, q['name:en'], q['name:ru'], q['name:pl'], q['name:de']].filter(Boolean), own: q.name, en: q['name:en'] || q.name, pos: { lng, lat }, kind: q.class === 'city' ? 'city' : q.class === 'town' ? 'town' : 'small' };
+}
+const LAND_WIKI = { PL: 'pl', BY: 'be', UA: 'uk', LT: 'lt', CZ: 'cs', LV: 'lv', EE: 'et', SK: 'sk', SI: 'sl', HR: 'hr', BA: 'bs', RS: 'sr', ME: 'sr', MK: 'mk', BG: 'bg', HU: 'hu', RO: 'ro', MD: 'ro', XK: 'sq', AZ: 'az', AM: 'hy', GE: 'ka', TR: 'tr', GR: 'el', AL: 'sq', CY: 'el', FI: 'fi', PT: 'pt', SE: 'sv', NO: 'no', DK: 'da', AT: 'de', DE: 'de', IT: 'it', SM: 'it', VA: 'it', ES: 'es', FR: 'fr', CH: 'de', AD: 'ca', MC: 'fr', LI: 'de', LU: 'fr', BE: 'nl', NL: 'nl' };
+const towns = new Map(); // что уже спрашивали
+let townNow = 0;
+async function wiki(l, more) {
+  const x = await fetch('https://' + l + '.wikipedia.org/w/api.php?' + new URLSearchParams({ action: 'query', format: 'json', formatversion: 2, origin: '*', redirects: 1, prop: 'extracts|pageimages|coordinates|pageprops|description|info', exintro: 1, explaintext: 1, exlimit: 20, piprop: 'thumbnail|name', pithumbsize: 800, ppprop: 'wikibase_item', inprop: 'url', ...more }));
+  if (!x.ok) throw new Error(x.status);
+  return ((await x.json()).query || {}).pages || [];
+}
+// Станции, клубы и реки с тем же именем городом не считаем
+const NOT_TOWN = /станц|станці|электростан|електростан|гмин|гмін|gmin|station|stacja|bahnhof|станіц|футбол|football|fußball|клуб|club|аэропорт|airport|lotnisk|flughafen|рака|река|ріка|річка|river|rzeka|fluss|замок|castle|zamek|schloss|церк|church|озер|lake|фамили|surname|битва|battle/i;
+async function findTown(t) {
+  const at = new maplibregl.LngLat(t.pos.lng, t.pos.lat), reach = { city: 30000, town: 14000, small: 8000 }[t.kind];
+  const bare = x => x.toLowerCase().replace(/ \(.*|,.*/, '').normalize('NFD').replace(/[^\p{L}\d]/gu, ''), want = new Set(t.names.map(bare));
+  const odd = p => NOT_TOWN.test((p.title.match(/\((.*)\)/) || ['', ''])[1] + ' ' + (p.description || '').split(' ').slice(0, 2).join(' '));
+  const good = pages => pages.filter(p => !p.missing && !odd(p) && p.coordinates && p.extract).map(p => [at.distanceTo(new maplibregl.LngLat(p.coordinates[0].lon, p.coordinates[0].lat)), p]).filter(x => x[0] < reach).sort((a, b) => a[0] - b[0]).map(x => x[1])[0];
+  const home = LAND_WIKI[t.land], tried = new Set();
+  let failed = 0;
+  for (const l of [lang, home, 'en']) {
+    if (!l || tried.has(l)) continue;
+    tried.add(l);
+    try {
+      const hit = good(await wiki(l, { titles: [...new Set(t.names)].slice(0, 14).join('|') })) ||
+        good((await wiki(l, { generator: 'search', gsrlimit: 8, gsrsearch: 'intitle:"' + (l === lang ? t.names[0] : l === 'en' ? t.en || t.names[0] : t.own || t.names[0]).replace(/"/g, '') + '" nearcoord:' + Math.round(reach / 1000) + 'km,' + t.pos.lat.toFixed(4) + ',' + t.pos.lng.toFixed(4) })).filter(p => want.has(bare(p.title))));
+      if (hit) { hit.lang = l; return hit; }
+    } catch (err) { failed++; }
+  }
+  if (failed) throw new Error('wiki');
+  return null;
+}
+// Из всех записей берём главную, а среди равных самую свежую
+async function fact(q, p) {
+  const x = await fetch('https://www.wikidata.org/w/api.php?' + new URLSearchParams({ action: 'wbgetclaims', format: 'json', origin: '*', entity: q, property: p }));
+  if (!x.ok) throw new Error(x.status);
+  const all = (((await x.json()).claims || {})[p] || []).filter(c => c.rank !== 'deprecated' && c.mainsnak.datavalue).map(c => {
+    const d = c.qualifiers && c.qualifiers.P585 && c.qualifiers.P585[0].datavalue;
+    return { v: c.mainsnak.datavalue.value, best: c.rank === 'preferred', year: d ? +d.value.time.slice(1, 5) : 0, part: !!(c.qualifiers && (c.qualifiers.P518 || c.qualifiers.P1013)) };
+  });
+  return all.sort((a, b) => b.best - a.best || a.part - b.part || b.year - a.year)[0];
+}
+const KM2 = { Q712226: 1, Q35852: .01, Q25343: 1e-6, Q232291: 2.59 };
+// Убираем из первой фразы скобку с произношением и переводами
+function tidy(x) {
+  x = x.replace(/\u0301/g, '');
+  const a = x.indexOf('(');
+  if (a > 0 && a < 70) for (let i = a, n = 0; i < Math.min(x.length, a + 700); i++) { if (x[i] === '(') n++; else if (x[i] === ')' && !--n) { x = x.slice(0, a).trimEnd() + x.slice(i + 1); break; } }
+  return x.replace(/\(\s*\)/g, '').replace(/[ \u00a0]{2,}/g, ' ').replace(/ ([,.;])/g, '$1').replace(/\n+/g, '\n\n').trim();
+}
+const signed = t => (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + '°';
+const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+function openTown(t) {
+  const n = ++townNow, live = () => n === townNow && sheetFor === 'town' && !$('sheet').hidden, box = $('town');
+  t.land = t.land || side(t.pos);
+  clearInterval(boardTimer);
+  $('results').hidden = true;
+  sheetFor = 'town';
+  $('mname').textContent = t.name;
+  $('hours').hidden = $('sq').hidden = $('cats').hidden = $('addform').hidden = $('settings').hidden = true;
+  $('slist').replaceChildren();
+  const sub = el('p', 'tsub', LAND[t.land] || ''), pic = el('div', 'tpic'), go = el('div', 'tgo'), nums = el('dl', 'tnum'), text = el('p', 'ttext', T('Загружаю…')), more = el('button', 'tmore', T('Читать дальше')), near = el('div'), src = el('p', 'tsrc');
+  const way = el('button', '', T('Маршрут')), look = el('button', '', T('Показать на карте'));
+  way.onclick = () => { $('sheet').hidden = true; setGoal([t.pos.lng, t.pos.lat], t.name); };
+  look.onclick = () => { if (nav) return void ($('sheet').hidden = true); goCity(t.bus || { center: [t.pos.lng, t.pos.lat], pop: t.kind === 'city' ? 200000 : 1000 }); };
+  go.append(way, look);
+  more.hidden = src.hidden = true;
+  const cell = {}, put = (key, name, value, extra) => {
+    if (!cell[key]) return;
+    cell[key].hidden = false; cell[key].replaceChildren(el('dt', '', name), el('dd', '', value));
+    if (extra) cell[key].lastChild.append(el('small', '', extra));
+  };
+  for (const k of ['people', 'area', 'born', 'high', 'time', 'sky']) { nums.append(cell[k] = el('div')); cell[k].hidden = true; }
+  const big = x => x.toLocaleString(lang);
+  if (t.pop) put('people', T('Население'), big(t.pop));
+  box.replaceChildren(sub, pic, go, nums, text, more, near, src);
+  box.hidden = $('sheet').hidden = false; box.scrollTop = 0;
+  $('sback').focus();
+  const key = lang + t.name + t.pos.lat.toFixed(2) + t.pos.lng.toFixed(2);
+  if (!towns.has(key)) { if (towns.size > 60) towns.delete(towns.keys().next().value); towns.set(key, findTown(t).catch(() => { towns.delete(key); return 0; })); }
+  towns.get(key).then(async p => {
+    if (!live()) return;
+    if (!p) { pic.hidden = true; text.textContent = p === 0 ? T('Описание не загрузилось. Проверь интернет.') : T('Описания этого места пока нет.'); return; }
+    if (p.description && p.lang === lang) sub.textContent = p.description;
+    text.textContent = tidy(p.extract); text.classList.add('cut');
+    requestAnimationFrame(() => { more.hidden = text.scrollHeight < text.clientHeight + 6; });
+    more.onclick = () => { text.classList.remove('cut'); more.hidden = true; };
+    const link = (name, url) => { const a = el('a', '', name); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+    const base = new URL(p.canonicalurl || p.fullurl);
+    src.append(T('Источник') + ': ', link(T('Википедия') + ', CC BY-SA', base.href)); src.hidden = false;
+    if (p.thumbnail) {
+      const img = el('img'); img.alt = t.name; img.referrerPolicy = 'no-referrer';
+      img.onload = () => img.classList.add('on'); img.onerror = () => { pic.hidden = true; };
+      if (/\.svg/i.test(p.pageimage || '')) pic.classList.add('flat');
+      img.src = p.thumbnail.source; pic.append(img);
+      if (p.pageimage) src.append(', ', link(T('автор фото'), base.origin + '/wiki/File:' + encodeURIComponent(p.pageimage)));
+    } else pic.hidden = true;
+    const q = p.pageprops && p.pageprops.wikibase_item;
+    if (!q) return;
+    p.facts = p.facts || Promise.all(['P1082', 'P2046'].map(x => fact(q, x).catch(() => null)));
+    const [people, area] = await p.facts;
+    if (!live()) return;
+    if (people && +people.v.amount) put('people', T('Население'), big(+people.v.amount), people.year ? String(people.year) : '');
+    const k = area && KM2[String(area.v.unit).split('/').pop()];
+    if (k) { const a = area.v.amount * k * (units === 'mi' ? .3861 : 1); put('area', T('Площадь'), (a < 20 ? Math.round(a * 10) / 10 : Math.round(a)).toLocaleString(lang) + ' ' + (units === 'mi' ? T('миль²') : T('км²'))); }
+    const head = people ? +people.v.amount : t.pop, side2 = area && k ? area.v.amount * k * (units === 'mi' ? .3861 : 1) : 0;
+    if (head && side2) put('born', T('Плотность'), big(Math.round(head / side2)), units === 'mi' ? T('человек на миль²') : T('человек на км²'));
+  });
+  fetch(`https://api.open-meteo.com/v1/forecast?latitude=${t.pos.lat.toFixed(2)}&longitude=${t.pos.lng.toFixed(2)}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto`).then(x => x.ok ? x.json() : Promise.reject(x.status)).then(w => {
+    if (!live()) return;
+    const kind = skyKind(w.current.weather_code), hour = +w.current.time.slice(11, 13), svg = el('span');
+    put('time', T('Местное время'), clock(Date.now(), w.timezone));
+    if (Number.isFinite(w.elevation)) put('high', T('Высота'), units === 'mi' ? miles(w.elevation) : Math.round(w.elevation) + ' ' + T('м'));
+    put('sky', SKY_WORD[kind], signed(Math.round(w.current.temperature_2m)), T('сегодня {0}…{1}', signed(Math.round(w.daily.temperature_2m_min[0])), signed(Math.round(w.daily.temperature_2m_max[0]))));
+    svg.innerHTML = '<svg viewBox="0 0 24 24" fill="none">' + SKY_ICON[kind === 'sun' && (hour < 6 || hour > 20) ? 'moon' : kind] + '</svg>';
+    cell.sky.lastChild.prepend(svg.firstChild);
+  }).catch(() => {});
+  const at = new maplibregl.LngLat(t.pos.lng, t.pos.lat), reach = { city: 9000, town: 5000, small: 3000 }[t.kind];
+  needAround(at, reach).then(() => {
+    if (!live()) return;
+    const far = c => at.distanceTo(new maplibregl.LngLat(c[0], c[1])), sights = [], seen = new Set();
+    for (const f of points(PLACES, placeName).features) sights.push([0, f.properties.name, f.geometry.coordinates]);
+    for (const o of cells.values()) o.s.map(v => [far([+v[3], +v[4]]), sightName(v), [+v[3], +v[4]]]).filter(x => x[0] < reach).forEach((x, i) => sights.push([i + 1, x[1], x[2]]));
+    const list = sights.filter(x => far(x[2]) < reach && !seen.has(x[1]) && seen.add(x[1])).sort((a, b) => a[0] - b[0]).slice(0, 8);
+    const block = (title, rows) => { if (!rows.length) return; const ul = el('ul'); for (const [name, extra, act] of rows) { const li = el('li'), b = el('button', '', name); b.append(el('span', '', extra)); b.onclick = () => { $('sheet').hidden = true; act(); }; li.append(b); ul.append(li); } near.append(el('h3', '', title), ul); };
+    block(T('Интересное'), list.map(x => [x[1], km(far(x[2])), () => { setGoal(x[2], x[1]); if (!me) map.easeTo({ center: x[2], zoom: Math.max(map.getZoom(), 15) }); }]));
+    block(T('Торговые центры'), MALLS.filter(m => far([m.x, m.y]) < reach).slice(0, 5).map(m => [m.n, km(far([m.x, m.y])), () => goMall(m)]));
+  }).catch(() => {});
+}
+{ // Открытый код и связь
+  const p = el('p'), a = el('a', '', 'GitHub'); p.id = 'gitlink';
+  a.href = 'https://github.com/edwinmikselbursky-byte/navi'; a.target = '_blank'; a.rel = 'noopener';
+  p.append(T('Открытый код и связь') + ': ', a); $('settings').append(p);
+}
 // --- Настройки: язык и цвет карты ---
 function openSettings() {
-  sheetFor = 'settings';
+  sheetFor = 'settings'; $('town').hidden = true;
   clearInterval(boardTimer);
   $('mname').textContent = T('Настройки');
   $('hours').hidden = $('sq').hidden = $('cats').hidden = $('addform').hidden = true;
@@ -2656,7 +2814,7 @@ function goMall(m) {
 let sheetFor = '';
 function openShops(q = '') {
   clearInterval(boardTimer);
-  sheetFor = 'shops'; $('settings').hidden = true;
+  sheetFor = 'shops'; $('town').hidden = true; $('settings').hidden = true;
   const m = goal.mall;
   cat = '';
   $('mname').textContent = m.n;
@@ -2712,7 +2870,7 @@ function drawShops() {
 let boardTimer = 0;
 async function openBoard() {
   $('settings').hidden = true;
-  sheetFor = 'board';
+  sheetFor = 'board'; $('town').hidden = true;
   const g = goal;
   $('mname').textContent = g.name;
   $('hours').textContent = T('Ближайшие рейсы по расписанию'); $('hours').hidden = false;
@@ -2773,7 +2931,7 @@ try { wish = (JSON.parse(localStorage.getItem('nav-list')) || []).filter(x => ty
 const hasShop = (shop, w) => { const a = norm(shop), b = norm(w); return !!b && (a === b || a.startsWith(b) || (b.length > 3 && a.includes(b))); };
 function openList(add = []) {
   clearInterval(boardTimer);
-  sheetFor = 'list';
+  sheetFor = 'list'; $('town').hidden = true;
   for (const x of add) if (x && !wish.some(y => norm(y) === norm(x))) wish.push(x);
   $('mname').textContent = T('Список магазинов');
   $('hours').textContent = T('Добавь магазины, и найду, где есть все сразу.'); $('hours').hidden = false;
