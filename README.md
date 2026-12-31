@@ -20,6 +20,7 @@ A web navigator for Europe with 3D cities, public transport, live traffic, malls
 - Маршруты / Routing: OSRM и Valhalla на серверах FOSSGIS
 - Погода / Weather: Open-Meteo
 - Города / Cities: Wikipedia (CC BY-SA), Wikidata (CC0)
+- Без интернета / Offline: OpenFreeMap, свой маршрутизатор в offline.js / own router in offline.js
 - Пробки / Traffic: TomTom
 - Карта на странице / Map library: MapLibre GL JS (BSD-3-Clause)
 

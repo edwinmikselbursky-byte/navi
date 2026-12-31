@@ -358,12 +358,16 @@ try { const k = localStorage.getItem('nav-skin'); if (k === 'night' || k === 'bl
   #town .tpic { position: relative; height: 212px; margin-bottom: 14px; border-radius: 22px; overflow: hidden; background: var(--fill); }
   #town .tpic img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; } #town .tpic img.on { opacity: 1; } #town .tpic.flat img { object-fit: contain; padding: 14px; box-sizing: border-box; }
   #town .tgo { display: flex; gap: 10px; margin-bottom: 14px; } #town .tgo button { flex: 1; min-height: 50px; padding: 10px; border-radius: 17px; background: var(--fill); color: inherit; font-size: 16px; font-weight: 700; } #town .tgo button:first-child { background: #00857a; color: #fff; }
+  #town .tdown { width: 100%; min-height: 48px; margin: -4px 0 14px; border-radius: 17px; background: var(--fill); color: inherit; font-size: 15px; font-weight: 600; }
   #town .tnum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; } #town .tnum div { padding: 12px 14px; border-radius: 18px; background: var(--fill); } #town .tnum dt { font-size: 13px; opacity: .7; } #town .tnum dd { margin: 3px 0 0; font-size: 19px; font-weight: 700; } #town .tnum dd small { display: block; font-size: 13px; font-weight: 500; opacity: .7; color: inherit !important; } #town .tnum svg { width: 26px; height: 26px; vertical-align: -6px; margin-right: 5px; }
   #town .ttext { margin: 0; font-size: 16px; line-height: 1.5; white-space: pre-line; } #town .ttext.cut { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
   #town .tmore { min-height: 44px; padding: 0; background: none; color: #077a71; font-size: 16px; font-weight: 700; } .night #town .tmore { color: #4fd0c4; }
   #town h3 { margin: 18px 0 6px; font-size: 18px; } #town ul { list-style: none; margin: 0; padding: 0; border-radius: 18px; background: var(--fill); overflow: hidden; } #town li button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 12px 14px; background: none; color: inherit; font-size: 16px; text-align: left; } #town li + li { border-top: 1px solid #8883; } #town li span { flex: none; opacity: .65; font-size: 14px; }
   #town .tsrc { margin: 18px 0 0; font-size: 13px; opacity: .75; } #town .tsrc a, #gitlink a { color: inherit; }
   #slist li.own .tinfo { flex: none; width: 44px; height: 44px; padding: 0; background: none; color: #077a71; } .night #slist li.own .tinfo { color: #4fd0c4; } #slist .tinfo svg { width: 24px; height: 24px; vertical-align: middle; }
+  .now, #slist li.own .go span.now { font-weight: 600 !important; } #slist li.own .go span.now.yes { color: #077a4a !important; } #slist li.own .go span.now.soon { color: #a85a00 !important; } #slist li.own .go span.now.no { color: #c0322b !important; } .night #slist li.own .go span.now.yes { color: #58c98a !important; } .night #slist li.own .go span.now.soon { color: #f0a94a !important; } .night #slist li.own .go span.now.no { color: #ff8a80 !important; } .now.yes { color: #077a4a !important; } .now.soon { color: #a85a00 !important; } .now.no { color: #c0322b !important; } .night .now.yes { color: #58c98a !important; } .night .now.soon { color: #f0a94a !important; } .night .now.no { color: #ff8a80 !important; }
+  #nowopen { margin: 2px 0 6px; font-size: 15px; } #slist li.shop button .now { flex: none; margin-left: auto; padding: 0 10px 0 12px; font-size: 13px; text-align: right; max-width: 52%; }
+  #settings .wide { display: flex; justify-content: space-between; align-items: center; width: 100%; margin: 6px 0 4px; padding: 15px 16px; font-size: 16px; text-align: left; } #settings .wide small { color: inherit !important; opacity: .7; font-weight: 500; }
   #sheet[hidden] { transform: translateY(105%); } #info[hidden], #home[hidden] { transform: translateY(105%) !important; }
   @starting-style { #sheet:not([hidden]) { transform: translateY(105%); } #info:not([hidden]) { transform: translateY(105%); } }
   @media (max-width: 700px) {
@@ -462,7 +466,7 @@ try { const k = localStorage.getItem('nav-skin'); if (k === 'night' || k === 'bl
 <div id="info" hidden>
   <button id="grip" aria-label="Свернуть или развернуть карточку"></button>
   <b id="title" hidden></b>
-  <div id="gnote" hidden></div>
+  <p id="nowopen" hidden></p><div id="gnote" hidden></div>
   <button id="from" hidden><i></i><span><small id="fromlab">Откуда</small><b id="fromname"></b></span><em id="fromedit">Изменить</em></button>
   <div id="msg" role="status"></div>
   <button id="shops" hidden></button>
@@ -525,7 +529,7 @@ try { const k = localStorage.getItem('nav-skin'); if (k === 'night' || k === 'bl
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
 </button></div>
 
-<script src="lang.js?v=4777793e"></script>
+<script src="lang.js?v=b54610b7"></script>
 <script src="maplibre-gl.js?v=d430a797"></script>
 <script src="towers.js?v=f3dd4f95"></script>
 <script src="places.js?v=79f3aac8"></script>
@@ -1044,7 +1048,7 @@ function update() {
   if (!goal) panels();
   if (!goal) return $('from').hidden = $('boardbtn').hidden = $('go').hidden = $('gnote').hidden = true;
   $('title').textContent = goal.name + (goal.note ? ' · ' + goal.note : '');
-  $('gnote').textContent = goal.info || ''; $('gnote').hidden = !goal.info;
+  $('gnote').textContent = goal.info || ''; $('gnote').hidden = !goal.info; showNow();
   $('go').hidden = !(route && (route.options || route.trips && route.trips.length)) || !!goal.back || !!start && !(me && me.distanceTo(start.pos) < 200); // подсказки в пути нужны только оттуда, где стоишь
   $('trips').className = '';
   $('fly').hidden = !route || !route.features || !route.features.length || !!nav || !!ride || fromPick;
@@ -1327,7 +1331,7 @@ function side({ lng, lat }) {
   return null;
 }
 const crossing = () => mode === 'car' && fromPos() && goal && side(fromPos()) && side(goal.pos) && area(side(fromPos())) !== area(side(goal.pos)) ? side(goal.back ? fromPos() : goal.pos) : null;
-const zone = () => ({ BY: 'Europe/Minsk', UA: 'Europe/Kiev', LT: 'Europe/Vilnius', LV: 'Europe/Riga', EE: 'Europe/Tallinn', CZ: 'Europe/Prague', SK: 'Europe/Bratislava', SI: 'Europe/Ljubljana', HR: 'Europe/Zagreb', BA: 'Europe/Sarajevo', RS: 'Europe/Belgrade', ME: 'Europe/Podgorica', MK: 'Europe/Skopje', BG: 'Europe/Sofia', HU: 'Europe/Budapest', RO: 'Europe/Bucharest', MD: 'Europe/Chisinau', XK: 'Europe/Belgrade', AZ: 'Asia/Baku', AM: 'Asia/Yerevan', GE: 'Asia/Tbilisi', TR: 'Europe/Istanbul', GR: 'Europe/Athens', AL: 'Europe/Tirane', CY: 'Asia/Nicosia', FI: 'Europe/Helsinki', PT: 'Europe/Lisbon', IS: 'Atlantic/Reykjavik', IE: 'Europe/Dublin', SE: 'Europe/Stockholm', NO: 'Europe/Oslo', DK: 'Europe/Copenhagen', GB: 'Europe/London', AT: 'Europe/Vienna', DE: 'Europe/Berlin', IT: 'Europe/Rome', SM: 'Europe/Rome', VA: 'Europe/Rome', ES: 'Europe/Madrid', FR: 'Europe/Paris', MT: 'Europe/Malta', CH: 'Europe/Zurich', AD: 'Europe/Andorra', MC: 'Europe/Monaco', LI: 'Europe/Zurich', LU: 'Europe/Luxembourg', BE: 'Europe/Brussels', NL: 'Europe/Amsterdam' })[goal && side(goal.pos)] || 'Europe/Warsaw';
+const ZONES = { BY: 'Europe/Minsk', UA: 'Europe/Kiev', LT: 'Europe/Vilnius', LV: 'Europe/Riga', EE: 'Europe/Tallinn', CZ: 'Europe/Prague', SK: 'Europe/Bratislava', SI: 'Europe/Ljubljana', HR: 'Europe/Zagreb', BA: 'Europe/Sarajevo', RS: 'Europe/Belgrade', ME: 'Europe/Podgorica', MK: 'Europe/Skopje', BG: 'Europe/Sofia', HU: 'Europe/Budapest', RO: 'Europe/Bucharest', MD: 'Europe/Chisinau', XK: 'Europe/Belgrade', AZ: 'Asia/Baku', AM: 'Asia/Yerevan', GE: 'Asia/Tbilisi', TR: 'Europe/Istanbul', GR: 'Europe/Athens', AL: 'Europe/Tirane', CY: 'Asia/Nicosia', FI: 'Europe/Helsinki', PT: 'Europe/Lisbon', IS: 'Atlantic/Reykjavik', IE: 'Europe/Dublin', SE: 'Europe/Stockholm', NO: 'Europe/Oslo', DK: 'Europe/Copenhagen', GB: 'Europe/London', AT: 'Europe/Vienna', DE: 'Europe/Berlin', IT: 'Europe/Rome', SM: 'Europe/Rome', VA: 'Europe/Rome', ES: 'Europe/Madrid', FR: 'Europe/Paris', MT: 'Europe/Malta', CH: 'Europe/Zurich', AD: 'Europe/Andorra', MC: 'Europe/Monaco', LI: 'Europe/Zurich', LU: 'Europe/Luxembourg', BE: 'Europe/Brussels', NL: 'Europe/Amsterdam' }, zoneOf = l => ZONES[l] || 'Europe/Warsaw', zone = () => zoneOf(goal && side(goal.pos));
 const waits = {};
 // Сколько ждать на выезде из Польши: официальная таблица granica.gov.pl, обновляется 8 раз в сутки
 async function loadWaits(land) {
@@ -1500,6 +1504,154 @@ const avoid = new Set();
 try { for (const x of (localStorage.getItem('nav-avoid') || '').split(',')) if (/^(toll|motorway|ferry)$/.test(x)) avoid.add(x); } catch (err) { /* нет доступа */ }
 // Обычно маршрут считает OSRM, а если надо чего-то избегать, Valhalla: ответ у них одинаковый
 async function roads(url, more) {
+  const near = areas.length && offAt(url); // оба конца пути на скачанной карте
+  if (!near) return roadsNet(url, more);
+  let late = 0;
+  try {
+    if (navigator.onLine === false) throw new Error('offline');
+    return await Promise.race([roadsNet(url, more), new Promise((_, no) => { late = setTimeout(no, 5000, new Error('slow')); })]);
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
+    const j = await offRoute(url);
+    if (!j) throw err;
+    if (!nav) { say(T('Без интернета: маршрут по скачанной карте')); setTimeout(() => { if (!picking) say(''); }, 5000); }
+    return { ok: true, json: async () => j };
+  } finally { clearTimeout(late); }
+}
+// --- Карта без интернета ---
+const OFFBOX = 'nav-offline', OFFHOST = 'https://tiles.openfreemap.org/off/';
+let areas = [], loading = null, brain = null, asked = 0;
+const waitingFor = new Map();
+try { areas = JSON.parse(localStorage.getItem('nav-areas')) || []; } catch (err) { /* нет доступа */ }
+const keepAreas = () => { try { localStorage.setItem('nav-areas', JSON.stringify(areas)); } catch (err) { /* запомнить не вышло */ } };
+function think(job) {
+  if (!brain) {
+    brain = new Worker('offline.js?v=de9abb77');
+    brain.onmessage = e => { const f = waitingFor.get(e.data.n); waitingFor.delete(e.data.n); if (f) f(e.data.r); };
+    brain.onerror = () => { for (const f of waitingFor.values()) f(null); waitingFor.clear(); brain = null; };
+  }
+  return new Promise(ok => { waitingFor.set(++asked, ok); brain.postMessage({ ...job, n: asked }); });
+}
+const offPoints = url => url.match(/driving\/([^?]+)/)[1].split(';').map(p => p.split(',').map(Number));
+const inArea = (a, p) => new maplibregl.LngLat(...a.at).distanceTo(new maplibregl.LngLat(p[0], p[1])) < a.r;
+const offAt = url => offPoints(url).every(p => areas.some(a => inArea(a, p)));
+function offRoute(url) {
+  const face = (url.match(/bearings=(\d+)/) || [])[1];
+  return think({ do: 'route', points: offPoints(url), mode: url.includes('routed-car') ? 'car' : url.includes('routed-bike') ? 'bike' : 'foot', face: face == null ? null : +face, avoid: [...avoid] });
+}
+const tileX = (lng, z) => (lng + 180) / 360 * 2 ** z, tileY = (lat, z) => { const a = lat * Math.PI / 180; return (1 - Math.log(Math.tan(a) + 1 / Math.cos(a)) / Math.PI) / 2 * 2 ** z; };
+// Город целиком: до 48 МБ и четыре запроса сразу, так просит OpenFreeMap
+async function download(name, at, pop) {
+  if (loading) return;
+  const id = 'a' + Date.now().toString(36), job = loading = { name, id, part: 0, stop: false }, reach = pop > 700000 ? 14000 : pop > 200000 ? 11000 : 8000;
+  offDraw();
+  const list = [], keys = [];
+  let bytes = 0, sent = 0, r = reach; // sent: сколько пришло по сети, bytes: сколько занимает на телефоне
+  try {
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    const cache = await caches.open(OFFBOX), mine = await usedKeys();
+    for (const k of await cache.keys()) { const m = k.url.match(/\/off\/(\d+\/\d+\/\d+)$/); if (m && !mine.has(m[1])) await cache.delete(k); } // остатки прерванной загрузки
+    const save = async (url, key) => { const x = await fetch(url, { cache: 'no-store' }); if (!x.ok) throw new Error(x.status); const b = await x.arrayBuffer(); sent += +x.headers.get('content-length') || b.byteLength * .6; await cache.put(key || url, new Response(b, { headers: { 'content-type': x.headers.get('content-type') || 'application/octet-stream' } })); return b; };
+    const style = JSON.parse(new TextDecoder().decode(await save('https://tiles.openfreemap.org/styles/liberty'))), src = Object.values(style.sources).find(s => s.type === 'vector').url;
+    const tpl = JSON.parse(new TextDecoder().decode(await save(src))).tiles[0];
+    const sprite = [].concat(style.sprite || []).map(s => s.url || s), fonts = [];
+    const here = side({ lng: at[0], lat: at[1] }), ranges = ['0-255', '256-511', '768-1023', '1024-1279', '8192-8447', ...(here === 'GE' ? ['4096-4351'] : []), ...(here === 'AM' ? ['1280-1535'] : []), ...(/^(DE|CH|AT|TR|AZ)$/.test(here) ? ['7680-7935'] : [])];
+    for (const f of ['Noto Sans Regular', 'Noto Sans Bold']) for (const g of ranges) fonts.push(style.glyphs.replace('{fontstack}', encodeURIComponent(f)).replace('{range}', g));
+    for (const u of [...sprite.flatMap(s => [s + '.json', s + '.png', s + '@2x.json', s + '@2x.png']), ...fonts]) await save(u).catch(() => {});
+    // Места и магазины этого города
+    const cell = [], dy = reach / 111320, dx = dy / Math.cos(at[1] * Math.PI / 180);
+    for (let i = Math.floor((at[0] - dx) / .8); i <= Math.floor((at[0] + dx) / .8); i++) for (let j = Math.floor((at[1] - dy) / .5); j <= Math.floor((at[1] + dy) / .5); j++) if (TILES[i + '_' + j]) cell.push([i + '_' + j, TILES[i + '_' + j]]);
+    const c = COUNTRIES.find(x => x[0] === here); if (c) cell.push([c[0], c[2]]);
+    for (const [n, v] of cell) await save('/data/' + n + '.json?v=' + v, location.origin + '/data/' + n + '.json').catch(() => {});
+    for (let z = 0; z <= 14; z++) {
+      const cx = tileX(at[0], z), cy = tileY(at[1], z), one = 40075016 * Math.cos(at[1] * Math.PI / 180) / 2 ** z, k = Math.max(z < 8 ? 0 : .7, reach / one);
+      for (let x = Math.floor(cx - k); x <= Math.floor(cx + k); x++) for (let y = Math.max(0, Math.floor(cy - k)); y <= Math.min(2 ** z - 1, Math.floor(cy + k)); y++) { const d = Math.hypot(Math.max(0, Math.abs(x + .5 - cx) - .5), Math.max(0, Math.abs(y + .5 - cy) - .5)); if (d <= k) list.push([z, (x + 2 ** z) % 2 ** z, y, d * one]); }
+    }
+    list.sort((a, b) => (a[0] === 14) - (b[0] === 14) || a[3] - b[3]);
+    let next = 0, bad = 0;
+    await Promise.all([1, 2, 3, 4].map(async () => {
+      while (next < list.length && next < 2900 && sent < 45e6 && !job.stop) {
+        const [z, x, y, d] = list[next++], key = z + '/' + x + '/' + y;
+        const url = tpl.replace('{z}', z).replace('{x}', x).replace('{y}', y);
+        const b = await save(url, OFFHOST + key).catch(() => save(url, OFFHOST + key)).catch(() => null);
+        if (b) { bytes += b.byteLength; keys.push(key); if (z === 14) job.far = Math.max(job.far || 0, d); } else if (++bad > 12) throw new Error('net');
+        job.part = Math.max(next / list.length, sent / 45e6); offDraw(true);
+      }
+    }));
+    if (job.stop) throw new Error('stop');
+    if (next < list.length) r = Math.max(0, (job.far || 0) - 1500);
+    if (r < 1000) throw new Error('small'); // упёрлись в предел: запоминаем, сколько вошло на самом деле
+    await think({ do: 'index', id, keys });
+    await cache.put(OFFHOST + 'keys/' + id, new Response(JSON.stringify(keys)));
+    for (const a of areas.filter(a => a.name === name)) await dropArea(a, keys);
+    areas.push({ id, name, at, r, mb: Math.round(bytes / 1e6), day: new Date().toISOString().slice(0, 10) }); keepAreas(); offNames = null;
+    say(T('{0}: карта скачана, работает без интернета', name)); setTimeout(() => { if (!goal && !picking) say(''); }, 5000);
+  } catch (err) {
+    await caches.open(OFFBOX).then(async c => { const mine = await usedKeys(); for (const k of keys) if (!mine.has(k)) await c.delete(OFFHOST + k); }).catch(() => {});
+    if (err.message !== 'stop') { job.failed = true; say(err.name === 'QuotaExceededError' ? T('На телефоне не хватает места для карты.') : T('Карта не скачалась. Проверь интернет и попробуй ещё раз.')); setTimeout(() => { if (!goal && !picking) say(''); }, 6000); }
+  }
+  loading = null; offDraw();
+}
+async function usedKeys(but) {
+  const c = await caches.open(OFFBOX), used = new Set();
+  for (const a of areas) if (a !== but) { const x = await c.match(OFFHOST + 'keys/' + a.id); if (x) for (const k of await x.json()) used.add(k); }
+  return used;
+}
+async function dropArea(a, plus = []) {
+  const c = await caches.open(OFFBOX), x = await c.match(OFFHOST + 'keys/' + a.id), used = await usedKeys(a);
+  for (const k of plus) used.add(k);
+  if (x) for (const k of await x.json()) if (!used.has(k)) await c.delete(OFFHOST + k);
+  await c.delete(OFFHOST + 'keys/' + a.id); await c.delete(OFFHOST + 'names/' + a.id);
+  areas = areas.filter(o => o !== a); keepAreas(); offNames = null;
+}
+// Улицы и места со скачанной карты, когда сети нет
+let offNames = null;
+async function needNames() {
+  if (offNames) return;
+  offNames = [];
+  const c = await caches.open(OFFBOX).catch(() => null);
+  if (c) for (const a of areas) { const x = await c.match(OFFHOST + 'names/' + a.id); if (x) offNames.push(...await x.json()); }
+}
+window.addEventListener('offline', needNames); if (navigator.onLine === false) needNames();
+function offFind(q, from) {
+  if (navigator.onLine !== false || !offNames || q.length < 3) return [];
+  const got = new Map();
+  for (const x of offNames) {
+    const n = norm(x[0]); if (!n.includes(q)) continue;
+    const p = new maplibregl.LngLat(x[1], x[2]), d = from.distanceTo(p), k = x[3] ? n + x[1] + x[2] : n, was = got.get(k);
+    if (!was || d < was.d) got.set(k, { score: n === q ? 1.2 : n.startsWith(q) ? 1.8 : 2.2, d, name: x[0], note: x[3] ? T(KINDS[x[3]] || 'Место') : T('Улица'), go: () => { setGoal(p, x[0]); if (!me) map.flyTo({ center: p, zoom: 16 }); } });
+  }
+  return [...got.values()].sort((a, b) => a.score - b.score || a.d - b.d).slice(0, 10);
+}
+function offDraw(soft) {
+  for (const f of offViews) f();
+  const live = soft && loading && $('slist').querySelector('.going'); // пока качаем, меняем только проценты
+  if (soft) { if (live) live.textContent = offLabel(loading.name); return; }
+  if (sheetFor === 'offline' && !$('sheet').hidden) drawOffline();
+}
+const offViews = new Set(), offLabel = name => loading && loading.name === name ? T('Скачиваю… {0}%', Math.min(99, Math.floor(loading.part * 100))) : areas.some(a => a.name === name) ? T('Скачано, обновить') : T('Скачать для офлайна');
+function openOffline() {
+  clearInterval(boardTimer);
+  sheetFor = 'offline'; $('town').hidden = true;
+  $('mname').textContent = T('Карты без интернета');
+  $('sq').hidden = $('cats').hidden = $('addform').hidden = $('settings').hidden = true;
+  $('hours').hidden = $('sheet').hidden = false;
+  $('hours').textContent = T('Карта, поиск и маршруты будут работать без сети. Транспорту, пробкам и погоде интернет нужен.');
+  $('slist').scrollTop = 0; drawOffline(); $('sback').focus();
+}
+function drawOffline() {
+  const c = cityAt(map.getCenter()), item = (title, under, go, drop) => {
+    const li = document.createElement('li'), b = document.createElement('button'), i = document.createElement('span');
+    li.className = 'own'; b.className = 'go'; b.textContent = title; i.textContent = under; i.style.display = 'block'; b.append(i); b.onclick = go; li.append(b);
+    if (drop) { const x = document.createElement('button'); x.className = 'tinfo'; x.textContent = '×'; x.style.fontSize = '26px'; x.setAttribute('aria-label', T('Удалить {0}', title)); x.onclick = drop; li.append(x); }
+    return li;
+  };
+  const rows = areas.map(a => item(a.name, a.mb + ' ' + T('МБ') + ', ' + T('до {0} от центра', km(a.r)), () => { $('sheet').hidden = true; map.flyTo({ center: a.at, zoom: 13 }); }, async () => { await dropArea(a); drawOffline(); }));
+  if (loading) { rows.unshift(item(loading.name, offLabel(loading.name), () => {}, () => { if (loading) loading.stop = true; })); rows[0].querySelector('span').className = 'going'; }
+  else if (!areas.some(a => a.name === c.name)) rows.push(item(T('Скачать: {0}', c.name), T('до 46 МБ, лучше по Wi-Fi'), () => download(c.name, c.center, c.pop)));
+  $('slist').replaceChildren(...rows, note(T('Другой город можно скачать из его карточки.')));
+}
+async function roadsNet(url, more) {
   if (!avoid.size || !url.includes('routed-car')) return fetch(url, more);
   const [, at, query] = url.match(/driving\/([^?]+)\?(.*)$/), ask = new URLSearchParams(query), face = (ask.get('bearings') || '').split(',')[0];
   const locations = at.split(';').map(p => p.split(',').map(Number)).map(([lon, lat], i) => ({ lon, lat, type: 'break', ...(!i && face ? { heading: +face, heading_tolerance: 60 } : {}) }));
@@ -1870,7 +2022,7 @@ map.on('click', e => {
   if (id === 'poi_transit' && name) return setGoal(at, T('Остановка {0}', name), null, 'any');
   if (id === 'poi') {
     setGoal(at, name);
-    goal.note = T(KINDS[f.properties.subclass] || KINDS[f.properties.class] || '');
+    goal.note = T(KINDS[f.properties.subclass] || KINDS[f.properties.class] || ''); askHours(goal);
     return update();
   }
   const town = !picking && !fromPick && townAt(e.point);
@@ -2533,6 +2685,9 @@ function openTown(t) {
   way.onclick = () => { $('sheet').hidden = true; setGoal([t.pos.lng, t.pos.lat], t.name); };
   look.onclick = () => { if (nav) return void ($('sheet').hidden = true); goCity(t.bus || { center: [t.pos.lng, t.pos.lat], pop: t.kind === 'city' ? 200000 : 1000 }); };
   go.append(way, look);
+  const dl = el('button', 'tdown', offLabel(t.name)), redo = () => { dl.textContent = offLabel(t.name); };
+  offViews.clear(); offViews.add(redo);
+  dl.onclick = () => { if (!loading) download(t.name, [t.pos.lng, t.pos.lat], t.pop || (t.kind === 'city' ? 300000 : 10000)); };
   more.hidden = src.hidden = true;
   const cell = {}, put = (key, name, value, extra) => {
     if (!cell[key]) return;
@@ -2542,7 +2697,7 @@ function openTown(t) {
   for (const k of ['people', 'area', 'born', 'high', 'time', 'sky']) { nums.append(cell[k] = el('div')); cell[k].hidden = true; }
   const big = x => x.toLocaleString(lang);
   if (t.pop) put('people', T('Население'), big(t.pop));
-  box.replaceChildren(sub, pic, go, nums, text, more, near, src);
+  box.replaceChildren(sub, pic, go, dl, nums, text, more, near, src);
   box.hidden = $('sheet').hidden = false; box.scrollTop = 0;
   $('sback').focus();
   const key = lang + t.name + t.pos.lat.toFixed(2) + t.pos.lng.toFixed(2);
@@ -2818,7 +2973,7 @@ function openShops(q = '') {
   const m = goal.mall;
   cat = '';
   $('mname').textContent = m.n;
-  $('hours').textContent = m.h; $('hours').hidden = !m.h;
+  const st = openNow(m.h, landOf(m)); $('hours').textContent = (st ? st.text + (st.extra ? '. ' + st.extra : '') + ' · ' : '') + m.h; $('hours').hidden = !m.h;
   $('sq').hidden = $('cats').hidden = false;
   $('addform').hidden = true;
   $('sq').value = q; $('sq').placeholder = T('Найти магазин');
@@ -2854,6 +3009,8 @@ function drawShops() {
       if (open) put(T('Открыто'), open === '=' ? goal.mall.h : open);
       li.append(dl);
     };
+    const st = openNow(open === '=' || !open ? (open === '=' ? goal.mall.h : '') : open, landOf(goal.mall), type);
+    if (st) { const i = document.createElement('span'); i.className = nowClass(st); i.textContent = st.text; b.append(i); }
     li.append(b);
     return li;
   });
@@ -2923,11 +3080,144 @@ $('shops').onclick = () => openShops();
   head.addEventListener('touchend', e => { if (y0 === null) return; const d = e.changedTouches[0].clientY - y0; y0 = null; box.style.transition = ''; box.getBoundingClientRect(); box.style.transform = ''; if (d > 90) $('sback').click(); });
 }
 $('sback').onclick = () => { clearInterval(boardTimer); $('sheet').hidden = true; };
-$('sq').oninput = () => sheetFor === 'cities' ? drawCities() : sheetFor === 'list' ? drawList() : drawShops();
+$('sq').oninput = () => sheetFor === 'brand' ? drawBrand() : sheetFor === 'cities' ? drawCities() : sheetFor === 'list' ? drawList() : drawShops();
 
 // --- Список магазинов: в каком торговом центре есть всё ---
 let wish = [];
 try { wish = (JSON.parse(localStorage.getItem('nav-list')) || []).filter(x => typeof x === 'string').slice(0, 12); } catch (err) { /* нет доступа */ }
+// --- Открыто ли сейчас ---
+const DAYS = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'], OSM_DAYS = { Su: 'Вс', Mo: 'Пн', Tu: 'Вт', We: 'Ср', Th: 'Чт', Fr: 'Пт', Sa: 'Сб' };
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// Расписание вида «Пн-Сб 10:00-22:00; Вс 10:00-21:00» превращаем в минуты по дням; непонятное честно пропускаем
+const weeks = new Map();
+function week(text) {
+  if (weeks.has(text)) return weeks.get(text);
+  let t = text.replace(/\b(Su|Mo|Tu|We|Th|Fr|Sa)(?![a-z])/g, x => OSM_DAYS[x]).replace(/\b(off|closed)\b/gi, 'закрыто').replace(/[–—]/g, '-'), out = { d: [null, null, null, null, null, null, null], ph: null, dates: {} };
+  t = t.split(';').filter(p => {
+    const dates = [...p.matchAll(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d\d?)(?!:|\d)/g)];
+    if (dates.length && /закрыто/.test(p) && !/\d:\d\d/.test(p)) for (const m of dates) out.dates[m[1] + +m[2]] = 1;
+    return !dates.length && !/easter|SH\b/.test(p);
+  }).join(';');
+  if (/24\/7/.test(t)) out.d = out.d.map(() => [[0, 1440]]);
+  else if (/[\[\]"|+]|week|sun(rise|set)|unknown|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|\d{4}/i.test(t.replace(/PH/g, '')) || !/\d:\d\d/.test(t)) out = null;
+  else {
+    let days = new Set(), done = false, any = false;
+    const put = v => { for (const k of days) if (k === 'PH') out.ph = v ? [...(done && out.ph || []), v] : []; else out.d[k] = v ? [...(done && out.d[k] || []), v] : []; done = true; };
+    for (const m of t.matchAll(/(Вс|Пн|Вт|Ср|Чт|Пт|Сб)(?:\s*-\s*(Вс|Пн|Вт|Ср|Чт|Пт|Сб))?|(PH)|(\d?\d):(\d\d)\s*-\s*(\d?\d):(\d\d)|(закрыто)/g)) {
+      if (m[1] || m[3]) {
+        if (done) { days = new Set(); done = false; }
+        any = true;
+        if (m[3]) days.add('PH');
+        else for (let i = DAYS.indexOf(m[1]), e = DAYS.indexOf(m[2] || m[1]); ; i = (i + 1) % 7) { days.add(i); if (i === e) break; }
+      } else {
+        if (!any) { any = true; days = new Set([0, 1, 2, 3, 4, 5, 6]); }
+        if (m[8]) put(null);
+        else { const a = +m[4] * 60 + +m[5]; let z = +m[6] * 60 + +m[7]; if (z <= a) z += 1440; put([a, z]); }
+      }
+    }
+    if (days.size && !done) put(null); // «Вс» в конце без часов значит «закрыто»
+    out.d = out.d.map(x => x || []);
+  }
+  if (weeks.size > 3000) weeks.clear();
+  weeks.set(text, out);
+  return out;
+}
+function easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = b >> 2, e = b % 4, g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - d - g + 15) % 30, i = c >> 2, k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114; return Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1); }
+const FEASTS = { PL: '1.1 6.1 1.5 3.5 15.8 1.11 11.11 24.12 25.12 26.12', BY: '1.1 2.1 7.1 8.3 1.5 9.5 3.7 7.11 25.12', UA: '', LT: '1.1 16.2 11.3 1.5 24.6 6.7 15.8 1.11 24.12 25.12 26.12', DE: '1.1 1.5 3.10 25.12 26.12', TR: '1.1 23.4 1.5 19.5 30.8 29.10', AZ: '1.1 2.1 20.3 21.3 22.3', GB: '1.1 25.12 26.12', FR: '1.1 1.5 8.5 14.7 15.8 1.11 11.11 25.12', IT: '1.1 6.1 25.4 1.5 2.6 15.8 1.11 8.12 25.12 26.12', ES: '1.1 6.1 1.5 15.8 12.10 1.11 6.12 8.12 25.12' };
+// Что за день сейчас там, где магазин
+function dayThere(land, shift = 0) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: zoneOf(land) === 'Europe/Kyiv' ? 'Europe/Kiev' : zoneOf(land), year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const u = new Date(Date.UTC(+p.year, p.month - 1, +p.day + shift)), y = u.getUTCFullYear(), key = u.getUTCDate() + '.' + (u.getUTCMonth() + 1), e = easter(y), from = Math.round((u - e) / 86400000);
+  const west = !['BY', 'UA', 'GR', 'CY', 'RO', 'BG', 'MD', 'RS', 'ME', 'MK', 'GE', 'AM', 'AZ', 'TR', 'AL', 'XK', 'BA'].includes(land);
+  const feast = (FEASTS[land] ?? '1.1 1.5 25.12 26.12').split(' ').includes(key) || west && (from === 0 || from === 1 && land !== 'PT' || land === 'PL' && from === 60);
+  // Торговые воскресенья в Польше: последние в январе, апреле, июне и августе, перед Пасхой и три перед Рождеством
+  const d = u.getUTCDate(), m = u.getUTCMonth() + 1, last = d + 7 > new Date(Date.UTC(y, m, 0)).getUTCDate(), quiet = land === 'PL' && u.getUTCDay() === 0 && !([1, 4, 6, 8].includes(m) && last || from === -7 || m === 12 && d < 24 && d > 2);
+  return { wd: u.getUTCDay(), min: +p.hour * 60 + +p.minute, feast, eve: key === '31.12' || key === '24.12', quiet, date: MONTHS[u.getUTCMonth()] + u.getUTCDate() };
+}
+const FREE_SUNDAY = /convenience|bakery|pastry|confectionery|florist|kiosk|pharmacy|chemist_pharmacy|restaurant|cafe|fast_food|bar|pub|ice_cream|cinema|fuel|gym|fitness|bank/;
+// Возвращает { open, text, extra } или null, если часы неизвестны
+function openNow(text, land, type = '') {
+  const w = text && week(text);
+  if (!w) return null;
+  const now = dayThere(land), was = dayThere(land, -1), hm = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  const plan = x => x.feast && w.ph ? w.ph : w.dates[x.date] ? [] : w.d[x.wd];
+  const free = FREE_SUNDAY.test(type), shut = x => !free && (x.quiet || x.feast && land === 'PL'); // в праздники магазины в Польше закрыты по закону
+  if (shut(now) && !now.quiet) return { open: false, soon: true, text: T('Скорее всего закрыто'), extra: T('Сегодня праздник, часы могут быть другими') };
+  if (shut(now)) return { open: false, soon: true, text: T('Скорее всего закрыто'), extra: T('В Польше сегодня неторговое воскресенье') };
+  const extra = now.feast && !w.ph ? T('Сегодня праздник, часы могут быть другими') : now.eve ? T('Сегодня могут закрыться раньше') : '', after = now.eve && !now.feast ? '' : extra;
+  const on = plan(now).find(x => now.min >= x[0] && now.min < x[1]) || plan(was).map(x => [x[0] - 1440, x[1] - 1440]).find(x => now.min < x[1]);
+  if (on) {
+    if (on[1] - on[0] >= 1440 || on[1] === 1440 && (plan(dayThere(land, 1))[0] || [1])[0] === 0) return { open: true, text: T('Открыто круглосуточно'), extra: after };
+    const left = on[1] - now.min;
+    return { open: true, soon: left <= 60 || now.feast && !w.ph, text: T(left <= 60 ? 'Скоро закроется, в {0}' : 'Открыто до {0}', hm(on[1])), extra };
+  }
+  for (let i = 0; i < 8; i++) {
+    const x = dayThere(land, i), next = plan(x).filter(z => i || z[0] > now.min).sort((a, b) => a[0] - b[0])[0];
+    if (!next || shut(x)) continue;
+    const day = new Intl.DateTimeFormat(lang, { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2023, 0, 1 + x.wd)));
+    return { open: false, text: !i ? T('Закрыто, откроется в {0}', hm(next[0])) : i === 1 ? T('Закрыто до завтра, {0}', hm(next[0])) : T('Закрыто, откроется: {0}', day + ' ' + hm(next[0])), extra: i ? after : extra };
+  }
+  return { open: false, text: T('Закрыто'), extra };
+}
+const nowClass = o => 'now ' + (o.soon ? 'soon' : o.open ? 'yes' : 'no');
+const landOf = m => m.land || (m.land = side({ lng: m.x, lat: m.y }) || 'PL');
+function showNow() {
+  const o = goal && openNow(goal.mall ? goal.mall.h : goal.open, goal.mall ? landOf(goal.mall) : side(goal.pos), goal.mall ? '' : goal.sort || ''), b = $('nowopen');
+  b.hidden = !o;
+  if (!o) return;
+  b.className = nowClass(o); b.textContent = o.text + (o.extra ? '. ' + o.extra : '');
+}
+setInterval(() => { if (goal && !$('info').hidden) showNow(); }, 60000);
+// Заведение с карты: часы спрашиваем у OpenStreetMap по названию и месту
+async function askHours(g) {
+  const { lng, lat } = g.pos, name = g.name;
+  try {
+    const list = await nomi('search', { q: name, limit: 5, layer: 'poi', extratags: 1, bounded: 1, 'accept-language': lang, viewbox: [lng - .0015, lat + .001, lng + .0015, lat - .001].join() }, () => goal === g);
+    const x = list.find(x => sound(x.name || '') === sound(name)) || list.find(x => sound(x.name || '').startsWith(sound(name)));
+    if (!x || goal !== g) return;
+    g.open = (x.extratags || {}).opening_hours || ''; g.sort = x.type;
+    if (!g.info) g.info = street(x.address || {});
+    update();
+  } catch (err) { /* останется без часов */ }
+}
+// --- Граница: спрятана в настройках ---
+async function openBorder() {
+  clearInterval(boardTimer);
+  sheetFor = 'border'; $('town').hidden = true;
+  $('mname').textContent = T('Граница');
+  $('sq').hidden = $('cats').hidden = $('addform').hidden = $('settings').hidden = true;
+  $('hours').hidden = $('sheet').hidden = false;
+  $('hours').textContent = T('Очереди на выезде из Польши для легковых'); $('slist').scrollTop = 0;
+  $('sback').focus();
+  const title = t => { const li = document.createElement('li'); li.className = 'land'; li.textContent = t; return li; };
+  const line = (c, w) => {
+    const li = document.createElement('li'), b = document.createElement('button'), i = document.createElement('span');
+    li.className = 'own'; b.className = 'go'; b.textContent = c.names.join(' → '); i.style.display = 'block';
+    if (w) { i.className = w.closed ? 'now no' : w.wait === null ? '' : w.wait > 3600 ? 'now soon' : 'now yes'; i.textContent = w.closed ? T('Закрыто') : (w.wait === null ? T('Нет данных') : w.wait ? T('Очередь {0}', time(w.wait)) : T('Без очереди')) + (w.at && w.wait !== null ? ', ' + T('данные на {0}', w.at) : ''); }
+    b.append(i); b.onclick = () => { $('sheet').hidden = true; setGoal(c.at, c.names.join(' → ')); map.flyTo({ center: c.at, zoom: 13 }); };
+    li.append(b);
+    return li;
+  };
+  const draw = (by, ua, busy) => {
+    const link = (text, url) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; a.style.color = 'inherit'; li.append(a); return li; };
+    const part = (to, w) => CROSS.filter(c => c.lands[0] === 'PL' && c.lands[1] === to).map(c => line(c, busy ? null : w && w[c.key] || { wait: null })).sort(() => 0);
+    const rest = CROSS.filter(c => c.lands[0] !== 'PL');
+    $('slist').replaceChildren(title(LAND.PL + ' → ' + LAND.BY), ...part('BY', by), title(LAND.PL + ' → ' + LAND.UA), ...part('UA', ua), link(T('Источник') + ': granica.gov.pl', 'https://granica.gov.pl/'), title(T('Другие переходы')), ...rest.map(c => line(c)));
+  };
+  draw(null, null, true);
+  const ask = async l => await loadWaits(l) || await loadWaits(l), got = [null, null]; // таблица иногда отвечает долго: пробуем два раза
+  const show = () => { if (sheetFor === 'border' && !$('sheet').hidden) { const top = $('slist').scrollTop; draw(got[0], got[1], false); $('slist').scrollTop = top; } };
+  await Promise.all(['BY', 'UA'].map(async (l, i) => { got[i] = await ask(l); }));
+  show();
+}
+{
+  const b = document.createElement('button');
+  b.id = 'toborder'; b.type = 'button'; b.className = 'wide'; b.append(T('Граница'), Object.assign(document.createElement('small'), { textContent: T('Очереди сейчас') }));
+  b.onclick = openBorder; $('settings').prepend(b);
+  const o = document.createElement('button');
+  o.type = 'button'; o.className = 'wide'; o.id = 'tooff'; o.append(T('Карты без интернета'), Object.assign(document.createElement('small'), { textContent: T('Скачать город') }));
+  o.onclick = openOffline; $('settings').prepend(o);
+}
 const hasShop = (shop, w) => { const a = norm(shop), b = norm(w); return !!b && (a === b || a.startsWith(b) || (b.length > 3 && a.includes(b))); };
 function openList(add = []) {
   clearInterval(boardTimer);
@@ -3003,12 +3293,146 @@ $('sq').onkeydown = e => { if (e.key === 'Enter' && sheetFor === 'list') { e.pre
 $('want').onclick = () => openList();
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) $('sback').click(); });
 
+// --- Все магазины одной сети ---
+// Название пишут и русскими буквами: сводим всё к одному звучанию
+const CYR = { а: 'a', б: 'b', в: 'v', г: 'g', ґ: 'g', д: 'd', е: 'e', ё: 'e', є: 'e', ж: 'z', з: 'z', и: 'i', і: 'i', ї: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ў: 'u', ф: 'f', х: 'h', ц: 'c', ч: 'c', ш: 's', щ: 's', ы: 'i', э: 'e', ю: 'u', я: 'a', ь: '', ъ: '' };
+const CALLED = { макдональдс: "McDonald's", макдоналдс: "McDonald's", макдак: "McDonald's", мак: "McDonald's", кфс: 'KFC', кфц: 'KFC', икея: 'IKEA', эйчэндэм: 'H&M', хм: 'H&M', найк: 'Nike', ньюбаланс: 'New Balance', бедронка: 'Biedronka', бургеркинг: 'Burger King', старбакс: 'Starbucks', эппл: 'Apple', пуллэндбир: 'Pull&Bear', пулэндбир: 'Pull&Bear', массимодутти: 'Massimo Dutti', резервд: 'Reserved', хаус: 'House', синсей: 'Sinsay', синсэй: 'Sinsay', ашан: 'Auchan', карфур: 'Carrefour', экшен: 'Action', экшн: 'Action', декатлон: 'Decathlon', медиамаркт: 'Media Markt', сабвей: 'Subway', костакофе: 'Costa', кальвинкляйн: 'Calvin Klein', томмихилфигер: 'Tommy Hilfiger', левайс: "Levi's", левис: "Levi's", викториасикрет: "Victoria's Secret", лашь: 'Lush', гэс: 'Guess', юникло: 'Uniqlo', праймарк: 'Primark', айкос: 'IQOS', ойшо: 'Oysho', эмпик: 'Empik', скечерс: 'Skechers', вэнс: 'Vans', ванс: 'Vans', конверс: 'Converse', пеппер: 'Pepper', пиццахат: 'Pizza Hut', доминос: "Domino's" };
+const sounds = new Map();
+function sound(t) {
+  let v = sounds.get(t);
+  if (v === undefined) {
+    v = t.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[а-яіїєґў]/g, c => CYR[c] ?? c).replace(/[^\p{L}\d]/gu, '').replace(/sh|ch/g, 's').replace(/ph/g, 'f').replace(/y/g, 'i').replace(/w/g, 'v').replace(/(.)\1+/g, '$1');
+    if (sounds.size > 20000) sounds.clear();
+    sounds.set(t, v);
+  }
+  return v;
+}
+function brandOf(text, from) {
+  const said = CALLED[norm(text)], q = sound(said || text), full = new Map(), part = new Map();
+  if (q.length < 2 || /[,;]/.test(text)) return null;
+  for (const m of MALLS) {
+    if (from.distanceTo(new maplibregl.LngLat(m.x, m.y)) > 60000) continue;
+    for (const x of m.s) { const k = sound(x[0]); if (k === q) full.set(x[0], (full.get(x[0]) || 0) + 1); else if (q.length > 2 && k.startsWith(q)) part.set(x[0], (part.get(x[0]) || 0) + 1); }
+  }
+  const top = z => [...z].sort((a, b) => b[1] - a[1])[0];
+  if (said) return { n: said, exact: true };
+  if (full.size) return { n: top(full)[0], exact: true };
+  const p = top(part);
+  return p && p[1] > 1 ? { n: p[0], exact: false } : null;
+}
+// Nominatim просит не чаще раза в секунду: все запросы идут по одному
+let nomiLine = Promise.resolve(), brand = null;
+const nomiSaid = new Map();
+function nomi(path, params, live) {
+  const url = 'https://nominatim.openstreetmap.org/' + path + '?' + new URLSearchParams({ format: 'jsonv2', addressdetails: 1, ...params });
+  if (nomiSaid.has(url)) return Promise.resolve(nomiSaid.get(url));
+  const job = nomiLine.then(async () => {
+    if (!live()) throw new Error('late');
+    const x = await fetch(url);
+    if (!x.ok) throw new Error(x.status);
+    const j = await x.json();
+    if (nomiSaid.size > 200) nomiSaid.clear();
+    nomiSaid.set(url, j);
+    return j;
+  });
+  nomiLine = job.then(() => new Promise(ok => setTimeout(ok, 1100)), e => e.message === 'late' ? 0 : new Promise(ok => setTimeout(ok, 1100)));
+  return job;
+}
+const street = a => { const s = a.road || a.pedestrian || a.square || a.footway || ''; return s ? s + (a.house_number ? ' ' + a.house_number : '') : ''; };
+const townOf = a => a.city || a.town || a.village || a.municipality || '';
+function openBrand(name, all = false) {
+  clearInterval(boardTimer);
+  sheetFor = 'brand'; $('town').hidden = true;
+  $('mname').textContent = name;
+  $('addform').hidden = $('settings').hidden = true;
+  $('hours').hidden = $('sq').hidden = $('cats').hidden = $('sheet').hidden = false;
+  $('sq').value = ''; $('sq').placeholder = T('Город или улица'); $('slist').scrollTop = 0;
+  const c = map.getCenter(), from = me && me.distanceTo(c) < 60000 ? me : c, land = side(from) || cityAt(from).land;
+  const b = brand = { name, all, from, land, rows: [], busy: true, lang: cityAt(from).lang };
+  const chip = (text, on, go) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = text; x.setAttribute('aria-pressed', on); x.onclick = go; return x; };
+  $('cats').replaceChildren(chip(T('Рядом'), !all, () => openBrand(name)), chip(LAND[land] || T('Вся страна'), all, () => openBrand(name, true)));
+  $('sback').focus();
+  if (!all) for (const m of MALLS) addBrand(b, m, null);
+  drawBrand();
+  findBrand(b).catch(() => { b.failed = !b.rows.length; }).finally(() => { b.busy = false; if (brand === b) drawBrand(); });
+}
+function addBrand(b, m, x) {
+  const key = sound(b.name), fits = s => { const k = sound(s); return k === key || k.startsWith(key) && !/^\p{L}/u.test(s.slice(b.name.length)); };
+  if (!x) {
+    const s = m.s.find(s => sound(s[0]) === key) || m.s.find(s => fits(s[0])), d = b.from.distanceTo(new maplibregl.LngLat(m.x, m.y));
+    if (s && d < 40000) b.rows.push({ m, s, name: s[0], d, at: [m.x, m.y], addr: '', town: '' });
+    return;
+  }
+  const at = [+x.lon, +x.lat], p = new maplibregl.LngLat(...at), had = m && b.rows.find(o => o.m === m), a = x.address || {};
+  if (had) { if (!had.addr || !/\d/.test(had.addr) && a.house_number) { had.addr = street(a); had.sure = !!a.house_number; } had.town = had.town || townOf(a); had.spot = had.spot || at; had.open = had.open || (x.extratags || {}).opening_hours; had.sort = x.type; return; }
+  if (!m && b.rows.some(o => o.addr && o.addr === street(a) && p.distanceTo(new maplibregl.LngLat(...o.at)) < 60)) return;
+  b.rows.push({ m, s: m && m.s.find(s => sound(s[0]) === key), name: x.name, d: b.from.distanceTo(p), at: m ? [m.x, m.y] : at, spot: at, open: (x.extratags || {}).opening_hours, sort: x.type, addr: street(a), sure: !!a.house_number, town: townOf(a) });
+}
+async function findBrand(b) {
+  const live = () => brand === b && sheetFor === 'brand' && !$('sheet').hidden, key = sound(b.name), f = b.from, got = new Map();
+  const box = (k, more) => ({ q: b.name, limit: 40, layer: 'poi', extratags: 1, 'accept-language': b.lang, viewbox: [f.lng - .42 * k, f.lat + .25 * k, f.lng + .42 * k, f.lat - .25 * k].join(), ...more });
+  const take = list => { for (const x of list) if (x.name && sound(x.name).startsWith(key) && !/^\p{L}/u.test(x.name.slice(b.name.length)) && ['shop', 'amenity', 'leisure', 'craft', 'office', 'tourism'].includes(x.category) && !/parcel|atm|vending|parking|charging/.test(x.type)) got.set(x.osm_type + x.osm_id, x); };
+  if (b.all) { const { viewbox, ...ask } = box(1, { countrycodes: b.land.toLowerCase() }); take(await nomi('search', ask, live)); }
+  for (const k of b.all ? [] : [1, .4, .15]) { const list = await nomi('search', box(k, { bounded: 1 }), live); take(list); if (list.length < 40) break; b.many = true; }
+  // Торговые центры вокруг найденного: их клетки берём отдельно, карту не трогаем
+  const need = new Set([...got.values()].map(x => Math.floor(x.lon / .8) + '_' + Math.floor(x.lat / .5)).filter(k => TILES[k]));
+  const malls = new Set(b.all ? [] : MALLS);
+  await Promise.all([...need].slice(0, 30).map(async k => { const o = cells.get(k) || await getData(k, TILES[k]).catch(() => null); if (o) for (const m of o.m) if (![...malls].some(z => z.n === m.n && z.x === m.x && z.y === m.y)) malls.add(m); }));
+  if (!live()) return;
+  for (const x of got.values()) {
+    const p = new maplibregl.LngLat(+x.lon, +x.lat);
+    let best = null, bd = Infinity;
+    for (const m of malls) {
+      const d = p.distanceTo(new maplibregl.LngLat(m.x, m.y)), has = m.s.some(s => sound(s[0]) === key);
+      if (d < (has ? 350 : m.s.length >= 60 ? 130 : m.s.length >= 30 ? 90 : 45) && d - (has ? 300 : 0) < bd) { bd = d - (has ? 300 : 0); best = m; }
+    }
+    addBrand(b, best, x);
+  }
+  b.busy = false; drawBrand();
+  // У части магазинов дом не указан: спрашиваем ближайший адрес
+  for (const o of b.rows.filter(o => !o.sure).sort((x, y) => x.d - y.d).slice(0, b.all ? 12 : 20)) {
+    const at = o.spot || o.at, x = await nomi('reverse', { lat: (+at[1]).toFixed(5), lon: (+at[0]).toFixed(5), zoom: 18, layer: 'address', 'accept-language': b.lang }, live);
+    if (x.address && x.address.house_number && new maplibregl.LngLat(+at[0], +at[1]).distanceTo(new maplibregl.LngLat(+x.lon, +x.lat)) < 250) { o.addr = street(x.address); o.sure = true; }
+    if (!o.town && Math.abs(x.lat - at[1]) < .01) o.town = townOf(x.address || {});
+    if (live()) drawBrand();
+  }
+}
+function drawBrand() {
+  const b = brand;
+  if (!b || sheetFor !== 'brand') return;
+  const q = norm($('sq').value), key = sound(b.name), list = b.rows.filter(o => !q || norm([o.addr, o.town, o.m && o.m.n].join(' ')).includes(q)).sort((x, y) => (sound(y.name) === key) - (sound(x.name) === key) || x.d - y.d).slice(0, 80);
+  $('hours').textContent = b.busy && !b.rows.length ? T('Ищу…') : b.many ? T('Показаны ближайшие: {0}', b.rows.length) : T('Найдено: {0}', b.rows.length);
+  const eve = dayThere(b.land); if (b.rows.length && (eve.feast || eve.eve)) $('hours').textContent += '. ' + (eve.feast ? T('Сегодня праздник, часы могут быть другими') : T('Сегодня могут закрыться раньше'));
+  const top = $('slist').scrollTop;
+  $('slist').replaceChildren(...list.map(o => {
+    const li = document.createElement('li'), a = document.createElement('button');
+    li.className = 'own'; a.className = 'go'; a.textContent = o.m ? o.m.n : o.addr || o.name;
+    const add = t => { if (!t) return; const i = document.createElement('span'); i.textContent = t; i.style.display = 'block'; a.append(i); };
+    const where = [o.m && o.addr, o.town].filter(Boolean).join(', ');
+    add(where || (o.m ? T('Торговый центр') : ''));
+    add([sound(o.name) === key ? '' : o.name, o.s && o.s[2] !== '' ? T('Этаж') + ' ' + o.s[2] : '', km(o.d)].filter(Boolean).join(', '));
+    const st = openNow(o.open || o.s && (o.s[4] === '=' ? o.m.h : o.s[4]) || o.m && o.m.h, b.land, o.sort || o.s && o.s[3] || '');
+    if (st) { const i = document.createElement('span'); i.textContent = st.text; i.className = nowClass(st); i.style.display = 'block'; a.append(i); }
+    a.onclick = () => {
+      $('sheet').hidden = true;
+      if (o.m) { goMall(o.m); goal.info = b.name + (o.s && o.s[2] !== '' ? ', ' + T('Этаж').toLowerCase() + ' ' + o.s[2] : ''); update(); }
+      else { setGoal(o.at, o.name + (o.addr ? ', ' + o.addr : '')); goal.open = o.open; goal.sort = o.sort; update(); }
+      map.flyTo({ center: goal.pos, zoom: 16.3 });
+    };
+    li.append(a);
+    return li;
+  }), ...(list.length || b.busy ? [] : [note(b.failed ? T('Поиск не сработал. Проверь интернет и попробуй ещё раз.') : T('Здесь таких магазинов не нашлось.'))]));
+  $('slist').scrollTop = top;
+}
+
 // Магазины и торговые центры в главном поиске: сначала ближайшие
 function localResults(text) {
   const q = norm(text), out = [], many = text.split(/[,;\n]/).map(x => x.trim()).filter(x => x.length > 1);
   if (many.length > 1 && many.filter(w => MALLS.some(m => m.s.some(x => hasShop(x[0], w)))).length > 1) return [{ d: 0, name: T('Найти, где есть всё'), note: many.join(', '), go: () => openList(many) }];
   if (q.length < 2) return out;
   const near = me && me.distanceTo(map.getCenter()) < 60000, from = near ? me : map.getCenter();
+  const chain = brandOf(text, from), sq = chain ? norm(chain.n) : q;
+  if (chain && !picking && !fromPick) out.push({ score: chain.exact ? -.7 : .3, d: 0, name: T('Все магазины {0}', chain.n), note: T('Адреса и торговые центры'), go: () => openBrand(chain.n) });
   own.forEach(o => { if (norm(o.n).includes(q)) out.push({ score: -1, d: 0, name: o.n, note: T('Моё место'), go: () => goOwn(o) }); });
   for (const c of CITIES) if (c.find.split(' ').some(w => norm(w).startsWith(q))) out.push({ score: norm(c.name) === q ? -.5 : 1.5 - Math.min(1, c.pop / 1e6), d: 0, name: c.name, note: T('Город'), go: () => setGoal(c.center, c.name) });
   for (const v of farSights.length ? farSights : SIGHTS) if (q.length > 2 && (norm(v[0]).includes(q) || norm(v[1]).includes(q) || norm(v[2]).includes(q))) {
@@ -3019,13 +3443,14 @@ function localResults(text) {
     const x = f.properties, p = new maplibregl.LngLat(...f.geometry.coordinates), d = from.distanceTo(p);
     if (d < 60000 && norm(x.name + ' ' + (x.find || '')).includes(q)) out.push({ score: .4, d, name: x.name, note: x.own === 'tram' ? T('Трамвай') : T('Метро'), go: () => setGoal(p, T(x.own === 'tram' ? 'Остановка {0}' : 'Метро {0}', x.name), null, x.own === 'plan' || x.name.includes('(' + T('скоро') + ')') ? null : x.own ? 'any' : 'SUBWAY') });
   }
+  out.push(...offFind(q, from));
   for (const m of MALLS) {
     const d = from.distanceTo(new maplibregl.LngLat(m.x, m.y));
     if (norm(m.n).includes(q)) out.push({ score: d < 60000 ? 0 : 3, d, name: m.n, note: T('Торговый центр') + (d > 60000 ? ', ' + cityAt({ lng: m.x, lat: m.y }).name : ''), go: () => goMall(m) });
     if (d > 60000) continue; // магазины только из этого города
-    const hits = m.s.filter(x => norm(x[0]).startsWith(q) || (q.length > 3 && norm(x[0]).includes(q)));
-    const best = hits.find(x => norm(x[0]) === q) || hits[0];
-    if (best) out.push({ score: norm(best[0]) === q ? 1 : 2, d, name: best[0], note: best[2] === '' ? m.n : T('{0}, этаж {1}', m.n, best[2]), go: () => { goMall(m); openShops(best[0]); } });
+    const hits = m.s.filter(x => norm(x[0]).startsWith(sq) || norm(x[0]).startsWith(q) || (q.length > 3 && norm(x[0]).includes(q)));
+    const best = hits.find(x => norm(x[0]) === sq) || hits[0];
+    if (best) out.push({ score: norm(best[0]) === sq ? 1 : 2, d, name: best[0], note: best[2] === '' ? m.n : T('{0}, этаж {1}', m.n, best[2]), go: () => { goMall(m); openShops(best[0]); } });
   }
   return out.sort((a, b) => a.score - b.score || a.d - b.d).slice(0, 15);
 }
@@ -3082,6 +3507,8 @@ $('search').onsubmit = async ev => {
   if (!q) return;
   await needPacks();
   $('q').blur();
+  const near = me && me.distanceTo(map.getCenter()) < 60000 ? me : map.getCenter(), chain = !picking && !fromPick && brandOf(q, near);
+  if (chain && chain.exact) { clearTimeout(typing); if (goal) clearGoal(); $('results').hidden = true; $('hmain').hidden = false; return openBrand(chain.n); }
   if (goal && !fromPick) clearGoal();
   say(T('Ищу…'));
   const mid = map.getCenter(), city = cityAt(mid), [w, so, ea, n] = nearCity(city, mid) ? city.box : [mid.lng - .5, mid.lat - .3, mid.lng + .5, mid.lat + .3];
@@ -3097,6 +3524,8 @@ $('search').onsubmit = async ev => {
       await new Promise(ok => setTimeout(ok, 1100));
       list = await (await fetch('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q, format: 'jsonv2', limit: 6, 'accept-language': city.lang, countrycodes: 'by,pl,ua,lt,cz,lv,ee,sk,si,hr,ba,rs,me,mk,bg,hu,ro,md,xk,az,am,ge,tr,gr,al,cy,fi,pt,is,ie,se,no,dk,gb,at,de,it,sm,va,es,fr,mt,ch,ad,mc,li,lu,be,nl', viewbox: [w, n, ea, so].join() }))).json();
     }
+    const same = list.filter(x => ['shop', 'amenity'].includes(x.category) && sound(x.name || '') === sound(q));
+    if (same.length > 2 && !picking && !fromPick) { say(''); $('results').hidden = true; $('hmain').hidden = false; return openBrand(same[0].name); }
     showResults(list, b.value || []);
   } catch (err) {
     showResults([]);

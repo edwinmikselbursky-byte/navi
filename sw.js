@@ -1,6 +1,6 @@
 // Свои файлы и уже виденные кусочки карты открываем из памяти телефона
-const CACHE = 'nav-64', DATA = 'nav-data', TILES = 'nav-tiles';
-const FILES = ['lang.js?v=4777793e', 'maplibre-gl.js?v=d430a797', 'towers.js?v=f3dd4f95', 'places.js?v=79f3aac8', 'maplibre-gl.css?v=9ec5b480', 'manifest.webmanifest', 'icon-192.png'];
+const CACHE = 'nav-67', DATA = 'nav-data', OFF = 'nav-offline', TILES = 'nav-tiles';
+const FILES = ['lang.js?v=b54610b7', 'maplibre-gl.js?v=d430a797', 'towers.js?v=f3dd4f95', 'places.js?v=79f3aac8', 'maplibre-gl.css?v=9ec5b480', 'offline.js?v=de9abb77', 'manifest.webmanifest', 'icon-192.png'];
 // Неизменившиеся файлы берём из прошлой версии, скачиваем только новое
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE);
@@ -14,7 +14,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   await c.put('./', page);
   await self.skipWaiting();
 })()));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE && x !== TILES && x !== DATA).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE && x !== TILES && x !== DATA && x !== OFF).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 let puts = 0;
 async function keep(req, res) {
   const c = await caches.open(TILES);
@@ -23,15 +23,20 @@ async function keep(req, res) {
 }
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || e.request.cache === 'no-store') return; // скачивание города идёт мимо памяти
   if (url.hostname === 'tiles.openfreemap.org') {
     const fixed = /\/planet\/\w+\/|\/fonts\/|\/sprites\//.test(url.pathname); // эти файлы никогда не меняются
-    e.respondWith(caches.match(e.request.url).then(hit => {
-      const net = () => fetch(e.request).then(r => { if (r.ok && r.type !== 'opaque') e.waitUntil(keep(e.request.url, r.clone()).catch(() => {})); return r; });
+    // Скачанный город берём из памяти, остальное как обычно: сначала недавнее, потом сеть
+    const cell = (url.pathname.match(/\/planet\/\w+\/(\d+\/\d+\/\d+)\.pbf/) || [])[1];
+    e.respondWith((async () => {
+      const off = await caches.open(OFF), saved = await off.match(cell ? 'https://tiles.openfreemap.org/off/' + cell : e.request.url);
+      if (saved && fixed) return saved;
+      const hit = await (await caches.open(TILES)).match(e.request.url);
       if (hit && fixed) return hit;
+      const net = () => fetch(e.request).then(r => { if (r.ok && r.type !== 'opaque') e.waitUntil(keep(e.request.url, r.clone()).catch(() => {})); return r; });
       if (hit) { e.waitUntil(net().catch(() => {})); return hit; }
-      return net();
-    }));
+      return net().catch(err => { if (saved) return saved; throw err; });
+    })());
     return;
   }
   if (url.origin !== location.origin) return;
@@ -40,8 +45,8 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(DATA).then(async c => {
       const hit = await c.match(e.request);
       if (hit) return hit;
-      const res = await fetch(e.request);
-      if (res.ok) e.waitUntil((async () => {
+      const res = await fetch(e.request).catch(async err => { const o = await (await caches.open(OFF)).match(url.origin + url.pathname); if (o) return o; throw err; });
+      if (res.ok && res.url) e.waitUntil((async () => {
         const copy = res.clone(), k = await c.keys();
         await Promise.all([...k.filter(x => new URL(x.url).pathname === url.pathname), ...k.slice(0, Math.max(0, k.length - 150))].map(x => c.delete(x)));
         await c.put(e.request, copy);
